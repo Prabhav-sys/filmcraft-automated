@@ -3,6 +3,15 @@
 
 Append-only progress log for the AI/automation extension. Each change gets its own section (never rewrite a previous entry); per `AGENTS.md` rule 19, parallel PRs should add a fragment file instead of editing this log when they land concurrently.
 
+## 2026-12-31 — Phase 0 baseline template & AI-EDL v1 schema (docs/schemas only)
+
+- **Branch:** `arena/885f1e96-filmcraft-automated` (from `f2b67a2` on `main`, after PR #3 merged).
+- **Added:** `docs/ai/BASELINE.md` (unfilled Phase 0 gate template), `schemas/ai-edl/v1.schema.json` (JSON Schema draft 2020-12 for AI-EDL v1), `schemas/ai-edl/examples/valid_full.json` (canonical tick-based example fixture).
+- **Core edits:** none. No Rust crate, `Cargo.toml`, `Cargo.lock`, workflow or `AGENTS.md` modified.
+- **Checks run:** JSON syntax + structural validation of schema and example against declared op definitions, required fields and interpolation enum; Apache-2.0 §4(b) notice check on all `docs/ai/` files. No failures.
+- **Checks NOT run:** all Rust/ffmpeg gates — toolchain unavailable in this sandbox; `docs/ai/BASELINE.md` remains explicitly unfilled.
+- **Next:** run the Phase 0 commands from `docs/blueprint/08-testing-security-and-runbooks.md` §5a on a developer machine, fill `docs/ai/BASELINE.md`, then open the Phase 2 `crates/ai-edl` PR.
+
 ## 2026-12-31 — Blueprint & Phase 1 audit (docs only)
 
 - **Branch:** `arena/6f06595e-filmcraft-automated` (from `fe83bce` on `main`).
