@@ -1,0 +1,21 @@
+{
+  "kind": "ai-edl",
+  "schema_version": "1.0.0",
+  "job_id": "job-short.01",
+  "source_project": {
+    "name": "clip.fcproj",
+    "sha256": "6aa77e78d2f25858b631f833d100e57eccfb1415cae1dd1866d4b5088adfb5e1",
+    "sequence": 0
+  },
+  "profile": {
+    "format": "short_retention",
+    "aspect": "9:16",
+    "tone": "energetic"
+  },
+  "operations": [],
+  "qa_policy": {
+    "target_lufs": -14.0,
+    "max_retries": 0,
+    "require_captions": false
+  }
+}

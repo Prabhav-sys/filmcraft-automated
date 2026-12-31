@@ -15,3 +15,14 @@ Append-only progress log for the AI/automation extension. Each change gets its o
   1. `git diff --stat` — confirm only `docs/ai/` and `docs/blueprint/` appear.
   2. `cargo fmt --check && cargo xtask layers && cargo xtask ci` — confirm baseline green before Phase 2.
   3. Inspect `docs/ai/ARCHITECTURE_AUDIT.md` §9 conflict table with a maintainer before creating any implementation PR.
+
+## 2026-12-31 — Phase 2 (partial): AI-EDL v1 JSON Schema and golden fixtures
+
+- **Branch:** `arena/58161310-filmcraft-automated` (from `14bd005` on `main`).
+- **Added:** `schemas/ai-edl/v1.schema.json` (extracted verbatim from `docs/blueprint/02` §3), `schemas/ai-edl/README.md`, `schemas/ai-edl/fixtures/valid/` (3 documents), `schemas/ai-edl/fixtures/invalid/` (18 documents, one broken rule each).
+- **Core edits:** none. No `Cargo.toml`, `Cargo.lock`, `xtask`, `.github/workflows/`, crate source or asset changed. No `crates/ai-edl` yet.
+- **Checks run:** schema passes the draft 2020-12 meta-schema; all 3 valid fixtures are accepted; all 18 invalid fixtures are rejected, each by the keyword named in `schemas/ai-edl/README.md`. Checked with the Python `jsonschema` package in a scratch directory outside the repo (the checker is not committed, since the blueprint forbids introducing a Python runtime).
+- **Checks NOT run:** `cargo fmt --check`, `cargo clippy`, `cargo nextest`, `cargo xtask layers`, `cargo xtask ci`. The authoring sandbox has no Rust toolchain: `rustc`/`cargo` are absent, and `static.rust-lang.org` and `crates.io` are unreachable. Phase 0 baseline lock is still open.
+- **Still open for Phase 2:** the `crates/ai-edl` Rust validator, canonical serializer, RFC 6902 diff, `LAYERS` registration and the `docs/architecture.md` §1 row.
+- **Manual verification steps:** on a machine with Rust ≥ 1.95 and an MSVC/system linker, run `cargo fmt --check && cargo xtask layers && cargo xtask ci`, then record results in `docs/ai/BASELINE.md`.
+

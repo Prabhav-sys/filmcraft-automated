@@ -1,0 +1,70 @@
+{
+  "kind": "ai-edl",
+  "schema_version": "1.0.0",
+  "job_id": "job_20261231_001",
+  "source_project": {
+    "name": "untitled.fcproj",
+    "sha256": "6aa77e78d2f25858b631f833d100e57eccfb1415cae1dd1866d4b5088adfb5e1",
+    "sequence": 7
+  },
+  "source_media": {
+    "uri": "media/raw.mp4",
+    "duration_ticks": 45722880000000,
+    "fps": "30000/1001"
+  },
+  "profile": {
+    "format": "long_educational",
+    "aspect": "16:9",
+    "tone": "authoritative"
+  },
+  "operations": [
+    {
+      "op_id": "op_001",
+      "op": "delete_range",
+      "track": "V1",
+      "start_ticks": 1047268800000,
+      "end_ticks": 0,
+      "ripple": true,
+      "reason": "dead_air"
+    },
+    {
+      "op_id": "op_002",
+      "op": "zoom_keyframe",
+      "track": "V1",
+      "at_ticks": 3052800000000,
+      "scale": 1.12,
+      "interp": "easeOut"
+    },
+    {
+      "op_id": "op_003",
+      "op": "caption_block",
+      "track": "C1",
+      "start_ticks": 0,
+      "end_ticks": 813504000000,
+      "style": "clean_lower_third",
+      "text": "Welcome back."
+    },
+    {
+      "op_id": "op_004",
+      "op": "audio_gain",
+      "track": "A1",
+      "db": -1.5,
+      "mode": "adjust"
+    },
+    {
+      "op_id": "op_005",
+      "op": "audio_duck",
+      "track": "A2",
+      "start_ticks": 0,
+      "end_ticks": 45722880000000,
+      "target_db": -18.0,
+      "fade_ticks": 50800000000
+    }
+  ],
+  "qa_policy": {
+    "target_lufs": -14.0,
+    "max_true_peak_dbtp": -1.0,
+    "max_retries": 2,
+    "require_captions": true
+  }
+}

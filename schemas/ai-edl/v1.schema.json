@@ -1,0 +1,479 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://filmcraft.local/schemas/ai-edl/v1.schema.json",
+  "title": "FilmCraft AI-EDL v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "kind",
+    "schema_version",
+    "job_id",
+    "source_project",
+    "profile",
+    "operations",
+    "qa_policy"
+  ],
+  "properties": {
+    "kind": {
+      "const": "ai-edl"
+    },
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "job_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_.-]{1,128}$"
+    },
+    "source_project": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "sha256",
+        "sequence"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "sequence": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "source_media": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "uri",
+        "duration_ticks",
+        "fps"
+      ],
+      "properties": {
+        "uri": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4096
+        },
+        "duration_ticks": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "fps": {
+          "type": "string",
+          "pattern": "^[0-9]+/[0-9]+$"
+        }
+      }
+    },
+    "profile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "format",
+        "aspect",
+        "tone"
+      ],
+      "properties": {
+        "format": {
+          "enum": [
+            "short_retention",
+            "long_educational",
+            "podcast_multicam",
+            "doc_cinematic"
+          ]
+        },
+        "aspect": {
+          "enum": [
+            "16:9",
+            "9:16",
+            "1:1",
+            "4:5",
+            "2.39:1"
+          ]
+        },
+        "tone": {
+          "enum": [
+            "energetic",
+            "calm",
+            "authoritative",
+            "conversational",
+            "documentary"
+          ]
+        }
+      }
+    },
+    "operations": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 50000,
+      "items": {
+        "oneOf": [
+          {
+            "$ref": "#/$defs/delete_range"
+          },
+          {
+            "$ref": "#/$defs/split"
+          },
+          {
+            "$ref": "#/$defs/caption_block"
+          },
+          {
+            "$ref": "#/$defs/zoom_keyframe"
+          },
+          {
+            "$ref": "#/$defs/audio_gain"
+          },
+          {
+            "$ref": "#/$defs/audio_duck"
+          }
+        ]
+      }
+    },
+    "qa_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "target_lufs",
+        "max_retries",
+        "require_captions"
+      ],
+      "properties": {
+        "target_lufs": {
+          "type": "number",
+          "minimum": -30,
+          "maximum": -5
+        },
+        "max_true_peak_dbtp": {
+          "type": "number",
+          "minimum": -6,
+          "maximum": 0
+        },
+        "max_retries": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "require_captions": {
+          "type": "boolean"
+        }
+      }
+    }
+  },
+  "$defs": {
+    "op_common": {
+      "type": "object",
+      "required": [
+        "op_id",
+        "op",
+        "track"
+      ],
+      "properties": {
+        "op_id": {
+          "type": "string",
+          "pattern": "^op_[0-9]{1,9}$"
+        },
+        "reason": {
+          "type": "string",
+          "maxLength": 256
+        }
+      }
+    },
+    "interp": {
+      "enum": [
+        "linear",
+        "bezier",
+        "autoBezier",
+        "continuousBezier",
+        "hold",
+        "easeIn",
+        "easeOut"
+      ]
+    },
+    "delete_range": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/op_common"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "op_id",
+            "op",
+            "track",
+            "start_ticks",
+            "end_ticks",
+            "ripple"
+          ],
+          "properties": {
+            "op_id": {
+              "type": "string"
+            },
+            "op": {
+              "const": "delete_range"
+            },
+            "track": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64
+            },
+            "start_ticks": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "end_ticks": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "ripple": {
+              "type": "boolean"
+            },
+            "reason": {
+              "type": "string",
+              "maxLength": 256
+            }
+          }
+        }
+      ]
+    },
+    "split": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/op_common"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "op_id",
+            "op",
+            "track",
+            "at_ticks"
+          ],
+          "properties": {
+            "op_id": {
+              "type": "string"
+            },
+            "op": {
+              "const": "split"
+            },
+            "track": {
+              "type": "string"
+            },
+            "at_ticks": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "all_tracks": {
+              "type": "boolean"
+            },
+            "reason": {
+              "type": "string",
+              "maxLength": 256
+            }
+          }
+        }
+      ]
+    },
+    "caption_block": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/op_common"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "op_id",
+            "op",
+            "track",
+            "start_ticks",
+            "end_ticks",
+            "text"
+          ],
+          "properties": {
+            "op_id": {
+              "type": "string"
+            },
+            "op": {
+              "const": "caption_block"
+            },
+            "track": {
+              "type": "string"
+            },
+            "start_ticks": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "end_ticks": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "text": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 2000
+            },
+            "style": {
+              "type": "string",
+              "maxLength": 128
+            },
+            "reason": {
+              "type": "string",
+              "maxLength": 256
+            }
+          }
+        }
+      ]
+    },
+    "zoom_keyframe": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/op_common"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "op_id",
+            "op",
+            "track",
+            "at_ticks",
+            "scale",
+            "interp"
+          ],
+          "properties": {
+            "op_id": {
+              "type": "string"
+            },
+            "op": {
+              "const": "zoom_keyframe"
+            },
+            "track": {
+              "type": "string"
+            },
+            "at_ticks": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "scale": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 8
+            },
+            "interp": {
+              "$ref": "#/$defs/interp"
+            },
+            "reason": {
+              "type": "string",
+              "maxLength": 256
+            }
+          }
+        }
+      ]
+    },
+    "audio_gain": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/op_common"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "op_id",
+            "op",
+            "track",
+            "db"
+          ],
+          "properties": {
+            "op_id": {
+              "type": "string"
+            },
+            "op": {
+              "const": "audio_gain"
+            },
+            "track": {
+              "type": "string"
+            },
+            "db": {
+              "type": "number",
+              "minimum": -60,
+              "maximum": 12
+            },
+            "mode": {
+              "enum": [
+                "set",
+                "adjust",
+                "normalizeMax",
+                "normalizeAll"
+              ]
+            },
+            "reason": {
+              "type": "string",
+              "maxLength": 256
+            }
+          }
+        }
+      ]
+    },
+    "audio_duck": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/op_common"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "op_id",
+            "op",
+            "track",
+            "start_ticks",
+            "end_ticks",
+            "target_db"
+          ],
+          "properties": {
+            "op_id": {
+              "type": "string"
+            },
+            "op": {
+              "const": "audio_duck"
+            },
+            "track": {
+              "type": "string"
+            },
+            "start_ticks": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "end_ticks": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "target_db": {
+              "type": "number",
+              "minimum": -60,
+              "maximum": 0
+            },
+            "fade_ticks": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "reason": {
+              "type": "string",
+              "maxLength": 256
+            }
+          }
+        }
+      ]
+    }
+  }
+}
