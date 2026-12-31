@@ -3,6 +3,15 @@
 
 Append-only progress log for the AI/automation extension. Each change gets its own section (never rewrite a previous entry); per `AGENTS.md` rule 19, parallel PRs should add a fragment file instead of editing this log when they land concurrently.
 
+## 2026-12-31 — Phase 2: `crates/ai-edl` (AI-EDL v1 crate)
+
+- **Branch:** `arena/885f1e96-filmcraft-automated`, based on `origin/main` (`14bd005`, Phase 0 baseline green).
+- **Added:** `crates/ai-edl/` (`filmcraft-ai-edl`, L5): strict typed `AiEdlV1` on `filmcraft_time::Tick`, semantic validator with `E_*` taxonomy, canonical serializer, RFC 6902 repair-patch guards, operation-level diff, unit tests and `tests/it/` golden suite (11 fixtures).
+- **Registration:** one line in `xtask/src/main.rs::LAYERS`, one row in `docs/architecture.md` §1.
+- **Core edits:** none other than the two registration entries.
+- **Checks run in authoring sandbox:** JSON syntax and structural golden-fixture validation; source review.
+- **Checks NOT run:** `cargo fmt --check`, `cargo clippy -p filmcraft-ai-edl --all-targets -- -D warnings`, `cargo nextest run -p filmcraft-ai-edl`, `cargo xtask layers`, `cargo xtask ci` — Rust toolchain unavailable here; run these on the Phase 0 baseline machine before merging.
+
 ## 2026-12-31 — Phase 0 baseline template & AI-EDL v1 schema (docs/schemas only)
 
 - **Branch:** `arena/885f1e96-filmcraft-automated` (from `f2b67a2` on `main`, after PR #3 merged).

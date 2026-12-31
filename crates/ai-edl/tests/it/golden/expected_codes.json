@@ -1,0 +1,10 @@
+{
+  "invalid_caption_collision.json": "E_COLLISION",
+  "invalid_core_path.json": "E_CORE_MUTATION",
+  "invalid_duplicate_op_id.json": "E_COLLISION",
+  "invalid_interp.json": "E_SCHEMA",
+  "invalid_ms_field.json": "E_SCHEMA",
+  "invalid_negative_tick.json": "E_BOUNDS",
+  "invalid_out_of_duration.json": "E_BOUNDS",
+  "invalid_schema_version.json": "E_SCHEMA"
+}
