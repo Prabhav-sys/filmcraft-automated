@@ -1,49 +1,69 @@
-<!-- Apache-2.0 §4(b) notice: new file created 2026-12-31 for the FilmCraft AI automation blueprint; no upstream source file was modified. -->
-# Phase 0 — Build & Test Baseline Lock
+# Phase 0 Baseline
 
-> **Template status: UNFILLED — no checks recorded, none claimed as passed.**
-> Fill this in on a developer machine with the Rust 1.95+ toolchain and ffmpeg before opening Phase 2 (`crates/ai-edl`).
-> Template source: `docs/blueprint/08-testing-security-and-runbooks.md` §5a.
+Captured: 2026-12-31
 
-## Environment
+## Environment and repository
 
-| Field | Value |
+| Field | Result |
 |---|---|
-| OS / arch | `PENDING` (`uname -a`) |
-| `rustc --version` | `PENDING` (expected ≥ 1.95) |
-| `cargo --version` | `PENDING` |
-| `cargo nextest --version` | `PENDING` (expected ≥ 0.9.150, `.config/nextest.toml`) |
-| `ffmpeg -version` / `ffprobe -version` | `PENDING` |
-| Commit checked | `f2b67a299dfd6584b0391ffb8a8bad3a074e5472` (`main`, blueprint merged) |
-| Branch | `PENDING` |
-| `Cargo.lock` sha256 | `PENDING` (`sha256sum Cargo.lock`) |
-| `craft-libs` rev | `cdc0c31a0585ae0f2d9fe5b9409499134720c44f` (from `Cargo.toml`) |
-| `CRAFT_FONTS_DIR` | `PENDING` (unset or path) |
+| OS / architecture | Microsoft Windows 11 Home Single Language, version 10.0.26300, 64-bit (AMD64) |
+| Shell | PowerShell |
+| Branch | `main` |
+| Git HEAD | `f2b67a299dfd6584b0391ffb8a8bad3a074e5472` |
+| Worktree before this update | Only `docs/ai/BASELINE.md` was untracked |
 
-## Gate results (all `PENDING` — do not report as passed until run)
+## Tool versions
 
-| Command | Result | Notes / log link |
-|---|---|---|
-| `cargo fmt --check` | `PENDING` | |
-| `cargo clippy --workspace --all-targets -- -D warnings` | `PENDING` | |
-| `cargo nextest run --workspace` | `PENDING` | doctests: `cargo test --doc` |
-| `FILMCRAFT_REQUIRE_ORACLES=1 cargo test --workspace` | `PENDING` | CI oracle gate |
-| `cargo xtask layers` | `PENDING` | |
-| `cargo xtask assets` | `PENDING` | |
-| `cargo xtask wasm` | `PENDING` | |
-| `cargo xtask ci` | `PENDING` | |
+| Command | Result |
+|---|---|
+| `rustc --version` | `rustc 1.101.0 (4fe83d837 2026-12-22)` (exit 0) |
+| `cargo --version` | `cargo 1.101.0 (6b5fa4792 2026-12-16)` (exit 0) |
 
-**Known failures on untouched baseline:** `PENDING`. Per `AGENTS.md` rule 36, a failure that also happens on `main` is not the AI layer's failure to fix — record it here and link the `main` run in the PR.
+`ffmpeg -version` (exit 0):
 
-## UNVERIFIED register closure (from `docs/ai/ARCHITECTURE_AUDIT.md` §10)
+```text
+ffmpeg version 9.1-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers
+built with gcc 16.2.0 (Rev6, Built by MSYS2 project)
+configuration: --enable-gpl --enable-version3 --enable-static --disable-w32threads --disable-autodetect --enable-cairo --enable-fontconfig --enable-iconv --enable-gnutls --enable-lcms2 --enable-libxml2 --enable-gmp --enable-bzlib --enable-lzma --enable-libsnappy --enable-zlib --enable-libcurl --enable-librabbitmq --enable-librist --enable-libsrt --enable-libssh --enable-libzmq --enable-avisynth --enable-libbluray --enable-libcaca --enable-libdvdnav --enable-libdvdread --enable-sdl2 --enable-vapoursynth --enable-libaribb24 --enable-libaribcaption --enable-libdav1d --enable-libdavs2 --enable-liblcevc-dec --enable-libopenjpeg --enable-libquirc --enable-libuavs3d --enable-libxevd --enable-libzvbi --enable-libastcenc --enable-liboapv --enable-libqrencode --enable-librav1e --enable-libsvtav1 --enable-libvvenc --enable-libwebp --enable-libx264 --enable-libx265 --enable-libxavs2 --enable-libxeve --enable-libxvid --enable-libaom --enable-libjxl --enable-libsvtjpegxs --enable-libvpx --enable-mediafoundation --enable-libass --enable-frei0r --enable-libfreetype --enable-libfribidi --enable-libharfbuzz --enable-liblensfun --enable-libopencolorio --enable-libvidstab --enable-libvmaf --enable-libzimg --enable-amf --enable-cuda-llvm --enable-cuvid --enable-dxva2 --enable-d3d11va --enable-d3d12va --enable-ffnvcodec --enable-libvpl --enable-nvdec --enable-nvenc --enable-vaapi --enable-vulkan --enable-libplacebo --enable-opencl --enable-libcdio --enable-openal --enable-libgme --enable-libmodplug --enable-libopenmpt --enable-libopencore-amrwb --enable-libmp3lame --enable-libshine --enable-libtheora --enable-libtwolame --enable-libvo-amrwbenc --enable-libcodec2 --enable-libilbc --enable-libgsm --enable-liblc3 --enable-libopencore-amrnb --enable-libopus --enable-libspeex --enable-libvorbis --enable-ladspa --enable-libbs2b --enable-libflite --enable-libmysofa --enable-librubberband --enable-libsoxr --enable-chromaprint --enable-whisper
+libavutil      61. 19.100
+libavcodec     63. 24.100
+libavformat    63. 16.100
+libavdevice    63.  5.100
+libavfilter    12.  8.100
+libswscale     10.  5.100
+libswresample   7.  6.100
 
-- [ ] Toolchain and full `cargo xtask ci` baseline recorded above.
-- [ ] CI toolchain commit / `storytold/craft-common-actions` version noted.
-- [ ] `craft_asr::transcribe::Transcriber` trait signatures checked against `craft-libs` at `cdc0c31a...` before writing any ASR adapter.
-- [ ] `docs/ui-parity.md` Headless reach checked for any GUI-only workflow the AI layer plans to automation-drive.
-- [ ] Open upstream AI PRs #5367, #5431, #1977, #7372 reviewed for prior art (`AGENTS.md` rules 5, 34).
-- [ ] #4289 (`--automation-read-root` / `--automation-write-root`) status checked before Phase 11.
+Exiting with exit code 0
+```
 
-## Notes
+## Baseline checks
 
-No source file was modified for Phase 0. Once the gates are green and this file is filled, Phase 2 (`crates/ai-edl` + `schemas/ai-edl/v1.schema.json`) may open its PR using the template in `docs/blueprint/08-testing-security-and-runbooks.md` §5b.
+| Command | Result |
+|---|---|
+| `cargo xtask layers` | **FAIL** (exit 101); build stopped because the MSVC linker `link.exe` is not available. |
+| `cargo check --workspace` | **FAIL** (exit 101); build stopped because the MSVC linker `link.exe` is not available. |
+
+Both checks emitted this linker diagnostic:
+
+```text
+error: linker `link.exe` not found
+  |
+  = note: program not found
+
+note: the msvc targets depend on the msvc linker but `link.exe` was not found
+
+note: please ensure that Visual Studio 2017 or later, or Build Tools for Visual Studio were installed with the Visual C++ option
+
+note: VS Code is a different product, and is not sufficient
+```
+
+`cargo xtask layers` also reported that it could not compile the build scripts for `serde_json`, `num-traits`, `getrandom`, `zmij`, `crc32fast`, and `serde_core` because of the linker failure.
+
+`cargo check --workspace` also reported that it could not compile the build scripts for `num-traits`, `quote`, `libm`, `getrandom`, `proc-macro2`, `serde_core`, `thiserror`, `serde`, `crc32fast`, and `zerocopy` because of the linker failure.
+
+Warnings:
+
+- Both commands reported five workspace-manifest warnings: unused workspace dependencies `craft-font-catalog`, `craft-theme`, `craft-update`, and `egui_extras`, and unused `workspace.package.repository`.
+- `cargo check --workspace` additionally reported that the workspace manifest generated 5 warnings, and that these patched packages were not used in the crate graph: `egui_demo_lib`, `egui_extras`, `egui_inspection`, `egui_system_font_provider`, `hayro`, `hayro-cmap`, `hayro-interpret`, `hayro-postscript`, `krilla`, `vello_common`, and `vello_cpu`.
+
+The checks did not pass; no source or build configuration was changed to work around the missing MSVC linker.
